@@ -15,6 +15,10 @@ const userController = container.resolve<UserController>(
     TOKENS.UserController
 );
 
+// ==========================================
+// PROFILE
+// ==========================================
+
 // Get current user profile
 userRouter.get(
     "/profile",
@@ -27,6 +31,13 @@ userRouter.put(
     "/profile",
     authGuard,
     userController.updateProfile
+);
+
+// Get public user profile
+userRouter.get(
+    "/:userId/profile",
+    authGuard,
+    userController.getPublicProfile
 );
 
 // Upload profile picture through backend
@@ -44,37 +55,126 @@ userRouter.post(
     userController.generatePresignedUrl
 );
 
-// Follow user
+// ==========================================
+// FCM TOKEN
+// ==========================================
+
+userRouter.post(
+    "/fcm-token",
+    authGuard,
+    userController.registerFCMToken
+);
+
+userRouter.delete(
+    "/fcm-token",
+    authGuard,
+    userController.removeFCMToken
+);
+
+// ==========================================
+// FOLLOW / UNFOLLOW
+// ==========================================
+
 userRouter.post(
     "/:userId/follow",
     authGuard,
     userController.followUser
 );
 
-// Unfollow user
 userRouter.delete(
     "/:userId/follow",
     authGuard,
     userController.unfollowUser
 );
 
-// Search users
+// ==========================================
+// SEARCH / SUGGESTIONS
+// ==========================================
+
 userRouter.get(
     "/search",
     authGuard,
     userController.searchUsers
 );
 
-// Get user suggestions
 userRouter.get(
     "/suggestions",
     authGuard,
     userController.getSuggestions
 );
 
-// Get public user profile
+// ==========================================
+// BLOCK LIST
+// ==========================================
+
 userRouter.get(
-    "/:userId/profile",
+    "/blocked",
     authGuard,
-    userController.getPublicProfile
+    userController.getBlockedUsers
+);
+
+userRouter.post(
+    "/:userId/block",
+    authGuard,
+    userController.blockUser
+);
+
+userRouter.delete(
+    "/:userId/block",
+    authGuard,
+    userController.unblockUser
+);
+
+// ==========================================
+// FRIEND REQUEST
+// ==========================================
+
+userRouter.get(
+    "/friend-requests/received",
+    authGuard,
+    userController.getReceivedFriendRequests
+);
+
+userRouter.get(
+    "/friend-requests/sent",
+    authGuard,
+    userController.getSentFriendRequests
+);
+
+userRouter.post(
+    "/:userId/friend-request",
+    authGuard,
+    userController.sendFriendRequest
+);
+
+userRouter.delete(
+    "/:userId/friend-request",
+    authGuard,
+    userController.cancelFriendRequest
+);
+
+userRouter.patch(
+    "/:userId/friend-request/accept",
+    authGuard,
+    userController.acceptFriendRequest
+);
+
+userRouter.patch(
+    "/:userId/friend-request/reject",
+    authGuard,
+    userController.rejectFriendRequest
+);
+
+
+
+userRouter.get(
+    "/friends",
+    authGuard,
+    userController.getFriends
+);
+
+userRouter.delete(
+    "/:userId/friend",
+    authGuard,
+    userController.removeFriend
 );

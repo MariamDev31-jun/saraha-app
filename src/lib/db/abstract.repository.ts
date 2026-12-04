@@ -40,4 +40,10 @@ export abstract class AbstractRepository<T> {
     ): Promise<HydratedDocument<T> | null> {
         return this.model.findOne(filter);
     }
+
+    async getMany(
+        filter: QueryFilter<T>
+    ): Promise<HydratedDocument<T>[]> {
+        return this.model.find(filter);
+    }
 }

@@ -2,12 +2,23 @@
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import cookieParser from "cookie-parser";
+import cors from "cors";
+
 import { router } from "./route";
 import "./lib/db/connection";
 import { AppError } from "./lib/error/error";
-import 'reflect-metadata'
+
+import "reflect-metadata";
+
 export function createApp() {
     const app = express();
+
+    // CORS Middleware
+    app.use(cors({
+        origin: "http://localhost:5500",
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+    }));
 
     // Middlewares
     app.use(express.json());
@@ -23,7 +34,6 @@ export function createApp() {
         res: Response,
         _next: NextFunction
     ) => {
-
         if (error instanceof AppError) {
             return res.status(error.statusCode).json({
                 message: error.message,

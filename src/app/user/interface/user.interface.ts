@@ -26,6 +26,9 @@ export interface IUser {
     followers?: Types.ObjectId[];
     following?: Types.ObjectId[];
 
+    // Firebase Cloud Messaging
+    FCMTokens?: string[];
+
     // Timestamps
     createdAt?: Date;
     updatedAt?: Date;

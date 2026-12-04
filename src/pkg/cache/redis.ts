@@ -1,3 +1,4 @@
+
 import Redis from "ioredis";
 import type { ICacheProvider } from "./cache.interface.js";
 
@@ -32,7 +33,11 @@ export class RedisCacheProvider implements ICacheProvider {
         return await this.client.get(key);
     }
 
-    async set(key: string, value: string, ttl: number): Promise<void> {
+    async set(
+        key: string,
+        value: string,
+        ttl: number
+    ): Promise<void> {
         await this.client.set(key, value, "EX", ttl);
     }
 
@@ -42,5 +47,28 @@ export class RedisCacheProvider implements ICacheProvider {
 
     async ttl(key: string): Promise<number> {
         return await this.client.ttl(key);
+    }
+
+    async sAdd(
+        key: string,
+        value: string,
+        ttl: number
+    ): Promise<number> {
+        const result = await this.client.sadd(key, value);
+
+        await this.client.expire(key, ttl);
+
+        return result;
+    }
+
+    async sRem(
+        key: string,
+        value: string
+    ): Promise<number> {
+        return await this.client.srem(key, value);
+    }
+
+    async sMembers(key: string): Promise<string[]> {
+        return await this.client.smembers(key);
     }
 }

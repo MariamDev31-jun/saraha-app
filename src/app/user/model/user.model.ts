@@ -1,6 +1,7 @@
 
 import { model, Schema } from "mongoose";
 import type { HydratedDocument, Model } from "mongoose";
+
 import { Gender, Provider } from "../../auth/enum";
 import type { IUser } from "../interface/user.interface";
 
@@ -100,7 +101,13 @@ const schema = new Schema<IUser, UserModel>(
                 type: Schema.Types.ObjectId,
                 ref: "User"
             }
-        ]
+        ],
+
+        // Firebase Cloud Messaging tokens
+        FCMTokens: {
+            type: [String],
+            default: []
+        }
     },
     {
         timestamps: true

@@ -8,4 +8,12 @@ node_modules/
 
 # Build output
 dist/
+
+# IDE
 .idea/
+
+# Logs
+*.log
+
+# Firebase service account credentials
+src/lib/config/firebase-service-account.json

@@ -1,6 +1,7 @@
 
 import { User } from "../model/user.model";
 import type { UserDocument } from "../model/user.model";
+
 import { AbstractRepository } from "../../../lib/db/abstract.repository";
 import type { IUser } from "../interface/user.interface";
 
@@ -90,6 +91,42 @@ export class UserRepository extends AbstractRepository<IUser> {
         })
             .select("-password")
             .limit(10);
+    }
+
+    // Add FCM token without duplicates
+    async addFCMToken(
+        userId: string,
+        token: string
+    ): Promise<void> {
+        await User.updateOne(
+            {
+                _id: userId,
+                isDeleted: { $ne: true }
+            },
+            {
+                $addToSet: {
+                    FCMTokens: token
+                }
+            }
+        );
+    }
+
+    // Remove FCM token
+    async removeFCMToken(
+        userId: string,
+        token: string
+    ): Promise<void> {
+        await User.updateOne(
+            {
+                _id: userId,
+                isDeleted: { $ne: true }
+            },
+            {
+                $pull: {
+                    FCMTokens: token
+                }
+            }
+        );
     }
 }
 

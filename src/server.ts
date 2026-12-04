@@ -1,4 +1,10 @@
-import {createApp} from "./app";
+
+import "reflect-metadata";
+
+// Execute all dependency registrations first
+import "./lib/di/container";
+
+import { createApp } from "./app";
 import http from "node:http";
 import mongoose from "mongoose";
 
