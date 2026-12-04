@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.idea/
+*.log
+src/lib/config/firebase-service-account.json
