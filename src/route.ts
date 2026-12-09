@@ -6,6 +6,9 @@ import { postRouter } from "./app/post/route";
 import { commentRouter } from "./app/comment/route";
 import { notificationRouter } from "./app/notification/route";
 
+import { GQLHandler } from "./graphql";
+import {authGuard} from "./lib/auth/authGuard";
+
 export const router = Router();
 
 router.use("/comment", commentRouter);
@@ -13,3 +16,5 @@ router.use("/auth", authRouter);
 router.use("/user", userRouter);
 router.use("/post", postRouter);
 router.use("/notifications", notificationRouter);
+
+router.all("/graphql", authGuard, GQLHandler);

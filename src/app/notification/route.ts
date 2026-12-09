@@ -48,3 +48,9 @@ notificationRouter.patch(
     authGuard,
     notificationController.markAllNotificationsAsRead
 );
+
+notificationRouter.delete(
+    "/:notificationId",
+    authGuard,
+    notificationController.deleteNotification
+);

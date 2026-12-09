@@ -81,4 +81,30 @@ export class NotificationManagementService {
     async countUnreadNotifications(userId: string) {
         return this.notificationRepository.countUnread(userId);
     }
+
+    // Delete one notification
+    async deleteNotification(
+        notificationId: string,
+        userId: string
+    ) {
+        if (
+            !Types.ObjectId.isValid(notificationId) ||
+            !Types.ObjectId.isValid(userId)
+        ) {
+            throw new AppError("Invalid notification ID", 400);
+        }
+
+        const deleted = await this.notificationRepository.deleteByIdAndRecipient(
+            notificationId,
+            userId
+        );
+
+        if (!deleted) {
+            throw new AppError("Notification not found", 404);
+        }
+
+        return {
+            message: "Notification deleted successfully"
+        };
+    }
 }

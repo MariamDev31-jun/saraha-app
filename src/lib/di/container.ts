@@ -32,6 +32,10 @@ import { NotificationController } from "../../app/notification/controller/notifi
 import { NotificationRepository } from "../../app/notification/repository/notification.repository";
 import { NotificationManagementService } from "../../app/notification/service/notification-management.service";
 
+// Message
+import { MessageRepository } from "../../app/message/repository/message.repository";
+import { MessageService } from "../../app/message/service/message.service";
+
 // Providers
 import { s3CloudProvider } from "../cloud/init";
 import { cacheProvider } from "../cache/init";
@@ -52,6 +56,11 @@ container.registerSingleton(TOKENS.AuthService, AuthService);
 container.registerSingleton(
     TOKENS.NotificationManagementService,
     NotificationManagementService
+);
+
+container.registerSingleton(
+    TOKENS.MessageService,
+    MessageService
 );
 
 // Controllers
@@ -88,6 +97,11 @@ container.registerSingleton(
 container.registerSingleton(
     TOKENS.FriendRequestRepository,
     FriendRequestRepository
+);
+
+container.registerSingleton(
+    TOKENS.MessageRepository,
+    MessageRepository
 );
 
 // External providers

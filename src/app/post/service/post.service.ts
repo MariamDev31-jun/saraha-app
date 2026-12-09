@@ -11,12 +11,19 @@ export class PostService {
         private readonly postRepository: PostRepository
     ) {}
 
-    async createPost(userId: string, content: string) {
+
+    async createPost(
+        userId: string,
+        content: string,
+        allowsComments: boolean
+    ) {
         return this.postRepository.create({
             userId: new Types.ObjectId(userId),
-            content
+            content,
+            allowsComments
         });
     }
+
 
     async getUserPosts(userId: string) {
         return this.postRepository.findUserPosts(userId);

@@ -13,25 +13,28 @@ export class CommentController {
         private readonly commentService: CommentService
     ) {}
 
-    // Create comment
+    // Create comment or reply
     createComment = async (
         req: Request,
         res: Response,
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
             const { postId } = req.params;
-            const { content } = req.body;
+            const { content, parentId } = req.body;
 
             const comment = await this.commentService.createComment(
                 userId,
                 postId as string,
-                content
+                content,
+                parentId
             );
 
             return res.status(201).json({
-                message: "Comment created successfully",
+                message: parentId
+                    ? "Reply created successfully"
+                    : "Comment created successfully",
                 data: comment
             });
         } catch (error) {
@@ -55,6 +58,28 @@ export class CommentController {
             return res.status(200).json({
                 message: "Comments fetched successfully",
                 data: comments
+            });
+        } catch (error) {
+            next(error);
+        }
+    };
+
+    // Get replies for a comment
+    getCommentReplies = async (
+        req: Request,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const { commentId } = req.params;
+
+            const replies = await this.commentService.getCommentReplies(
+                commentId as string
+            );
+
+            return res.status(200).json({
+                message: "Replies fetched successfully",
+                data: replies
             });
         } catch (error) {
             next(error);
@@ -90,7 +115,7 @@ export class CommentController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
             const { commentId } = req.params;
             const { content } = req.body;
 
@@ -116,7 +141,7 @@ export class CommentController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
             const { commentId } = req.params;
 
             await this.commentService.deleteComment(

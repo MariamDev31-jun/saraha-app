@@ -18,6 +18,7 @@ export function createApp() {
         origin: "http://localhost:5500",
         methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
         allowedHeaders: ["Content-Type", "Authorization"],
+        credentials: true,
     }));
 
     // Middlewares

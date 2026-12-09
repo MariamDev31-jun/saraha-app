@@ -7,6 +7,7 @@ export const TOKENS = {
     AuthService: Symbol("AuthService"),
     NotificationService: Symbol("NotificationService"),
     NotificationManagementService: Symbol("NotificationManagementService"),
+    MessageService: Symbol("MessageService"),
 
     // Controllers
     UserController: Symbol("UserController"),
@@ -23,6 +24,7 @@ export const TOKENS = {
     BlockListRepository: Symbol("BlockListRepository"),
     FriendListRepository: Symbol("FriendListRepository"),
     FriendRequestRepository: Symbol("FriendRequestRepository"),
+    MessageRepository: Symbol("MessageRepository"),
 
     // Providers
     CloudProvider: Symbol("CloudProvider"),

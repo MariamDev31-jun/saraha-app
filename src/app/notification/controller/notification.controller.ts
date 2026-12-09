@@ -206,4 +206,44 @@ export class NotificationController {
             next(error);
         }
     };
+
+    // Delete one notification
+    deleteNotification = async (
+        req: Request,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const user = req.user;
+
+            if (!user?.id) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unauthorized"
+                });
+            }
+
+            const notificationId = req.params.notificationId;
+
+            if (typeof notificationId !== "string") {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid notification ID"
+                });
+            }
+
+            const result =
+                await this.notificationManagementService.deleteNotification(
+                    notificationId,
+                    user.id
+                );
+
+            return res.status(200).json({
+                success: true,
+                ...result
+            });
+        } catch (error) {
+            next(error);
+        }
+    };
 }

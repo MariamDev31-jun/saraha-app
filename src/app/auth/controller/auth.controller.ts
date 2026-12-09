@@ -89,7 +89,8 @@ export class AuthController {
 
             return res.status(200).json({
                 message: "Login successful",
-                success: true
+                success: true,
+                accessToken: tokens.accessToken
             });
         } catch (error) {
             next(error);
@@ -149,7 +150,8 @@ export class AuthController {
 
             return res.status(200).json({
                 message: "2-step verification successful",
-                success: true
+                success: true,
+                accessToken: tokens.accessToken
             });
         } catch (error) {
             next(error);
@@ -190,7 +192,8 @@ export class AuthController {
 
             return res.status(200).json({
                 message: "Google login successful",
-                success: true
+                success: true,
+                accessToken: tokens.accessToken
             });
         } catch (error) {
             next(error);
@@ -219,7 +222,8 @@ export class AuthController {
 
             return res.status(200).json({
                 message: "Token refreshed successfully",
-                success: true
+                success: true,
+                accessToken: tokens.accessToken
             });
         } catch (error) {
             next(error);

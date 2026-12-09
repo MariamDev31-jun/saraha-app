@@ -20,10 +20,21 @@ export class PostController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
-            const { content } = req.body;
+            const { id: userId } = req.user as TUserPayload;
 
-            const post = await this.postService.createPost(userId, content);
+            const { content, allowsComments } = req.body;
+
+            if (typeof allowsComments !== "boolean") {
+                return res.status(400).json({
+                    message: "allowsComments must be a boolean"
+                });
+            }
+
+            const post = await this.postService.createPost(
+                userId,
+                content,
+                allowsComments
+            );
 
             return res.status(201).json({
                 message: "Post created successfully",
@@ -41,7 +52,7 @@ export class PostController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
 
             const posts = await this.postService.getUserPosts(userId);
 
@@ -81,7 +92,7 @@ export class PostController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
             const postId = req.params.postId as string;
             const { content } = req.body;
 
@@ -107,7 +118,7 @@ export class PostController {
         next: NextFunction
     ) => {
         try {
-            const { userId } = req.user as TUserPayload;
+            const { id: userId } = req.user as TUserPayload;
             const postId = req.params.postId as string;
 
             await this.postService.deletePost(userId, postId);

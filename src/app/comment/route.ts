@@ -6,11 +6,18 @@ import { commentController } from "./comment.di";
 
 export const commentRouter = Router();
 
-// Create comment on a post
+// Create comment or reply
 commentRouter.post("/:postId", authGuard, commentController.createComment);
 
 // Get all comments for a post
 commentRouter.get("/post/:postId", authGuard, commentController.getPostComments);
+
+// Get replies for a comment
+commentRouter.get(
+    "/:commentId/replies",
+    authGuard,
+    commentController.getCommentReplies
+);
 
 // Get single comment
 commentRouter.get("/:commentId", authGuard, commentController.getCommentById);

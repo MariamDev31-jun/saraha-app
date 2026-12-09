@@ -1,6 +1,9 @@
 
+import { Types } from "mongoose";
+
 import { Notification } from "../model/notification.model";
 import type { NotificationDocument } from "../model/notification.model";
+
 import { AbstractRepository } from "../../../lib/db/abstract.repository";
 import type { INotification } from "../interface/notification.interface";
 
@@ -42,7 +45,7 @@ export class NotificationRepository extends AbstractRepository<INotification> {
                 $set: { is_read: true }
             },
             {
-                new: true
+                returnDocument: "after"
             }
         );
     }
@@ -66,6 +69,36 @@ export class NotificationRepository extends AbstractRepository<INotification> {
             recipient_id: recipientId,
             is_read: false
         });
+    }
+
+    // Delete one notification belonging to a specific user
+    async deleteByIdAndRecipient(
+        notificationId: string,
+        recipientId: string
+    ): Promise<boolean> {
+        const result = await Notification.deleteOne({
+            _id: new Types.ObjectId(notificationId),
+            recipient_id: new Types.ObjectId(recipientId)
+        });
+
+        return result.deletedCount > 0;
+    }
+
+    // Delete notifications related to comments or replies
+    async deleteByTargetIds(targetIds: string[]): Promise<number> {
+        if (targetIds.length === 0) {
+            return 0;
+        }
+
+        const result = await Notification.deleteMany({
+            target_id: {
+                $in: targetIds.map(
+                    (id) => new Types.ObjectId(id)
+                )
+            }
+        });
+
+        return result.deletedCount;
     }
 }
 
